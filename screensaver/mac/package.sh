@@ -11,6 +11,8 @@ swiftc -O -emit-library -Xlinker -bundle -module-name ReshapeXKnowledgeGraph -ta
   -o "$B/Contents/MacOS/ReshapeXKnowledgeGraph" screensaver/mac/KGScreenSaverView.swift
 cp screensaver/mac/Info.plist "$B/Contents/Info.plist"
 cp -R dist-screensaver/web "$B/Contents/Resources/web"
+# Shown in System Settings > Screen Saver (90x58 and @2x). Regenerate with: pnpm thumbnail:screensaver [seed] [t]
+cp screensaver/mac/thumbnail.png screensaver/mac/thumbnail@2x.png "$B/Contents/Resources/"
 # Apple Silicon will not load an unsigned bundle; ad-hoc is enough for internal testing.
 codesign --force --sign - "$B"
 echo "built $B"

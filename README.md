@@ -110,6 +110,7 @@ greps the build for the real names and part numbers in `src/screensaver/denylist
   is a `ScreenSaverView` with a `WKWebView`; it uses one private WebKit call
   (`_setWindowOcclusionDetectionEnabled:`) because `legacyScreenSaver` otherwise reports the page
   hidden and animation stops. Notes: `docs/superpowers/specs/2026-10-16-screensaver-spike-notes.md`.
+  The Settings thumbnail is `screensaver/mac/thumbnail*.png`, rendered from the animation by `pnpm thumbnail:screensaver [seed] [t]` (after `pnpm build:screensaver`).
 - **Windows:** built by CI (`.github/workflows/screensaver-win.yml`, artifact
   `ReshapeXKnowledgeGraph-scr`): a .NET WebView2 host. Right-click the `.scr` > Install. Needs the
   WebView2 runtime (preinstalled on current Windows 10/11). **Not yet tested on a Windows machine.**
